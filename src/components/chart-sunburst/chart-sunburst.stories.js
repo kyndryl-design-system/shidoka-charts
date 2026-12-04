@@ -41,7 +41,9 @@ export default {
     },
     categoryLabel: { control: 'text' },
     valueLabel: { control: 'text' },
+    totalLabelText: { control: 'text' },
     showLabels: { control: 'boolean' },
+    hideValueLabel: { control: 'boolean' },
     labelStrategy: {
       control: 'inline-radio',
       options: ['inline', 'constrained'],
@@ -108,7 +110,9 @@ const args = {
   ],
   categoryLabel: 'Service',
   valueLabel: 'Spend (k USD)',
+  totalLabelText: 'total:',
   showLabels: true,
+  hideValueLabel: false,
   labelStrategy: 'inline',
   innerRadiusRatio: 0.25,
   height: 420,
@@ -174,7 +178,9 @@ const render = (args) => html`
     .nodes=${args.nodes}
     .categoryLabel=${args.categoryLabel}
     .valueLabel=${args.valueLabel}
+    .totalLabelText=${args.totalLabelText}
     .showLabels=${args.showLabels}
+    .hideValueLabel=${args.hideValueLabel}
     .labelStrategy=${args.labelStrategy}
     .innerRadiusRatio=${args.innerRadiusRatio}
     .height=${args.height}

@@ -32,6 +32,8 @@ const DATA_PROPERTIES = [
   'categoryLabel',
   'valueLabel',
   'showLabels',
+  'totalLabelText',
+  'hideValueLabel',
   'labelStrategy',
   'innerRadiusRatio',
 ] as const;
@@ -63,9 +65,17 @@ export class KDChartSunburst extends ChartFrameElement<SunburstModel> {
   @property({ type: String })
   accessor valueLabel = 'Value';
 
+  /** Total label text. */
+  @property({ type: String })
+  accessor totalLabelText = 'total:';
+
   /** Draws labels inside segments that are wide enough to hold them. */
   @property({ type: Boolean })
   accessor showLabels = true;
+
+  /** Hides value label shows below the chart. */
+  @property({ type: Boolean })
+  accessor hideValueLabel = false;
 
   /**
    * How labels behave when a sector is too narrow to hold them. With
@@ -88,9 +98,9 @@ export class KDChartSunburst extends ChartFrameElement<SunburstModel> {
   }
 
   protected override get captionText(): string {
-    if (!this.nodes.length) return '';
+    if (!this.nodes.length || this.hideValueLabel) return '';
 
-    return `${this.valueLabel} total: ${formatValue(
+    return `${this.valueLabel} ${this.totalLabelText} ${formatValue(
       hierarchyTotal(this.nodes)
     )}`;
   }

@@ -17,6 +17,8 @@ const DATA_PROPERTIES = [
   'matrix',
   'valueLabel',
   'sourceLabel',
+  'hideValueLabel',
+  'totalLabelText',
   'targetLabel',
   'showLabels',
   'padAngle',
@@ -48,6 +50,14 @@ export class KDChartChord extends ChartFrameElement<ChordModel> {
   @property({ type: String })
   accessor valueLabel = 'Value';
 
+  /** Total label text. */
+  @property({ type: String })
+  accessor totalLabelText = 'total:';
+
+  /** Hides value label shows below the chart. */
+  @property({ type: Boolean })
+  accessor hideValueLabel = false;
+
   /** Column header used for the source endpoint in the table fallback. */
   @property({ type: String })
   accessor sourceLabel = 'From';
@@ -74,10 +84,12 @@ export class KDChartChord extends ChartFrameElement<ChordModel> {
 
   protected override get captionText(): string {
     const model = this.buildModel();
-    if (!model) return '';
+    if (!model || this.hideValueLabel) return '';
 
     const matrix = normalizeMatrix(model.matrix, model.nodes.length);
-    return `${this.valueLabel} total: ${formatValue(matrixTotal(matrix))}`;
+    return `${this.valueLabel} ${this.totalLabelText} ${formatValue(
+      matrixTotal(matrix)
+    )}`;
   }
 
   protected override createRenderer(): ChartRenderer<ChordModel> {
