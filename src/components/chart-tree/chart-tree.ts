@@ -19,6 +19,8 @@ const DATA_PROPERTIES = [
   'categoryLabel',
   'valueLabel',
   'showLabels',
+  'hideValueLabel',
+  'totalLabelText',
   'orientation',
   'layout',
   'initialTreeDepth',
@@ -49,6 +51,14 @@ export class KDChartTree extends ChartFrameElement<TreeModel> {
   /** Column header and tooltip suffix used for values. */
   @property({ type: String })
   accessor valueLabel = 'Value';
+
+  /** Total label text. */
+  @property({ type: String })
+  accessor totalLabelText = 'total:';
+
+  /** Hides value label shows below the chart. */
+  @property({ type: Boolean })
+  accessor hideValueLabel = false;
 
   /** Draws labels beside nodes. */
   @property({ type: Boolean })
@@ -82,9 +92,9 @@ export class KDChartTree extends ChartFrameElement<TreeModel> {
   }
 
   protected override get captionText(): string {
-    if (!this.nodes.length) return '';
+    if (!this.nodes.length || this.hideValueLabel) return '';
 
-    return `${this.valueLabel} total: ${formatValue(
+    return `${this.valueLabel} ${this.totalLabelText} ${formatValue(
       hierarchyTotal(this.nodes)
     )}`;
   }

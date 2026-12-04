@@ -41,7 +41,9 @@ export default {
     },
     categoryLabel: { control: 'text' },
     valueLabel: { control: 'text' },
+    totalLabelText: { control: 'text' },
     showLabels: { control: 'boolean' },
+    hideValueLabel: { control: 'boolean' },
     orientation: {
       control: 'inline-radio',
       options: ['LR', 'RL', 'TB', 'BT'],
@@ -108,7 +110,9 @@ const taxonomyArgs = {
   nodes: taxonomyNodes,
   categoryLabel: 'Category',
   valueLabel: 'Tickets',
+  totalLabelText: 'total:',
   showLabels: true,
+  hideValueLabel: false,
   orientation: 'LR',
   layout: 'orthogonal',
   initialTreeDepth: 2,
@@ -183,7 +187,9 @@ const organizationArgs = {
   ],
   categoryLabel: 'Team',
   valueLabel: 'Headcount',
+  totalLabelText: 'total:',
   showLabels: true,
+  hideValueLabel: false,
   orientation: 'LR',
   layout: 'orthogonal',
   initialTreeDepth: 2,
@@ -211,7 +217,9 @@ const render = (args) => html`
     .nodes=${args.nodes}
     .categoryLabel=${args.categoryLabel}
     .valueLabel=${args.valueLabel}
+    .totalLabelText=${args.totalLabelText}
     .showLabels=${args.showLabels}
+    .hideValueLabel=${args.hideValueLabel}
     .orientation=${args.orientation}
     .layout=${args.layout}
     .initialTreeDepth=${args.initialTreeDepth}

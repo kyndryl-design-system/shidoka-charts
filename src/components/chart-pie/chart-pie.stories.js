@@ -41,8 +41,10 @@ export default {
     },
     categoryLabel: { control: 'text' },
     valueLabel: { control: 'text' },
+    totalLabelText: { control: 'text' },
     showLabels: { control: 'boolean' },
     showLegend: { control: 'boolean' },
+    hideValueLabel: { control: 'boolean' },
     innerRadiusRatio: {
       control: { type: 'range', min: 0, max: 0.8, step: 0.05 },
     },
@@ -70,8 +72,10 @@ const args = {
   ],
   categoryLabel: 'Channel',
   valueLabel: 'Sessions',
+  totalLabelText: 'total:',
   showLabels: true,
   showLegend: true,
+  hideValueLabel: false,
   innerRadiusRatio: 0,
   height: 420,
   colorPalette: 'categorical',
@@ -104,8 +108,10 @@ const render = (args) => html`
     .slices=${args.slices}
     .categoryLabel=${args.categoryLabel}
     .valueLabel=${args.valueLabel}
+    .totalLabelText=${args.totalLabelText}
     ?showLabels=${args.showLabels}
     ?showLegend=${args.showLegend}
+    ?hideValueLabel=${args.hideValueLabel}
     .innerRadiusRatio=${args.innerRadiusRatio}
     .height=${args.height}
     .colorPalette=${args.colorPalette}
