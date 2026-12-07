@@ -14,6 +14,8 @@ const DATA_PROPERTIES = [
   'categoryLabel',
   'valueLabel',
   'showLabels',
+  'hideValueLabel',
+  'totalLabelText',
   'showLegend',
   'innerRadiusRatio',
 ] as const;
@@ -44,9 +46,17 @@ export class KDChartPie extends ChartFrameElement<PieModel> {
   @property({ type: String })
   accessor valueLabel = 'Value';
 
+  /** Total label text. */
+  @property({ type: String })
+  accessor totalLabelText = 'total:';
+
   /** Draws labels on slices. */
   @property({ type: Boolean })
   accessor showLabels = true;
+
+  /** Hides value label shows below the chart. */
+  @property({ type: Boolean })
+  accessor hideValueLabel = false;
 
   /** Shows the slice legend. */
   @property({ type: Boolean })
@@ -65,9 +75,11 @@ export class KDChartPie extends ChartFrameElement<PieModel> {
   }
 
   protected override get captionText(): string {
-    if (!this.slices.length) return '';
+    if (!this.slices.length || this.hideValueLabel) return '';
 
-    return `${this.valueLabel} total: ${formatValue(sliceTotal(this.slices))}`;
+    return `${this.valueLabel} ${this.totalLabelText} ${formatValue(
+      sliceTotal(this.slices)
+    )}`;
   }
 
   protected override createRenderer(): ChartRenderer<PieModel> {

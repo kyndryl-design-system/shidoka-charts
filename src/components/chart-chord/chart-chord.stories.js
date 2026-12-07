@@ -39,9 +39,11 @@ export default {
     nodes: { control: 'object', description: 'Endpoints around the circle.' },
     matrix: { control: 'object', description: 'Square flow matrix.' },
     valueLabel: { control: 'text' },
+    totalLabelText: { control: 'text' },
     sourceLabel: { control: 'text' },
     targetLabel: { control: 'text' },
     showLabels: { control: 'boolean' },
+    hideValueLabel: { control: 'boolean' },
     padAngle: { control: { type: 'range', min: 0, max: 0.2, step: 0.01 } },
     height: { control: { type: 'range', min: 240, max: 720, step: 20 } },
     hideDescription: { control: 'boolean' },
@@ -75,9 +77,11 @@ const args = {
     [1040, 1610, 930, 160, 0],
   ],
   valueLabel: 'Calls per minute',
+  totalLabelText: 'total:',
   sourceLabel: 'From region',
   targetLabel: 'To region',
   showLabels: true,
+  hideValueLabel: false,
   padAngle: 0.04,
   height: 680,
   colorPalette: 'categorical',
@@ -97,9 +101,11 @@ export const Chord = {
         .nodes=${args.nodes}
         .matrix=${args.matrix}
         .valueLabel=${args.valueLabel}
+        .totalLabelText=${args.totalLabelText}
         .sourceLabel=${args.sourceLabel}
         .targetLabel=${args.targetLabel}
         .showLabels=${args.showLabels}
+        ?hideValueLabel=${args.hideValueLabel}
         .padAngle=${args.padAngle}
         .height=${args.height}
         .colorPalette=${args.colorPalette}
