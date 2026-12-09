@@ -4,6 +4,7 @@ import { getColorPalette } from '../common/config/colorPalettes';
 
 export default {
   title: 'Guidelines/Color Palettes',
+  globals: { density: 'comfort' },
   decorators: [
     (story) => html`
       <style>

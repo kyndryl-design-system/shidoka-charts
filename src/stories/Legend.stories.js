@@ -11,6 +11,7 @@ Chart.register(htmlLegendPlugin);
 export default {
   title: 'Guidelines/Legend',
   id: 'guidelines-legend',
+  globals: { density: 'comfort' },
   component: 'kd-chart',
   decorators: [
     (story) => html`<div style="max-width: 800px;">${story()}</div>`,
