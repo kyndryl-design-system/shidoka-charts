@@ -156,6 +156,34 @@ export class MermaidDiagram extends LitElement {
     return Object.fromEntries(Object.entries(raw).filter(([, v]) => v !== ''));
   }
 
+  /**
+   * Mermaid 13 marks the root SVG as `role="img"` and only adds a title when
+   * the diagram declares one. An img with no accessible name fails axe.
+   */
+  private _nameSvg() {
+    const svg = this._container.querySelector('svg');
+    if (!(svg instanceof SVGElement) || svg.getAttribute('role') !== 'img') {
+      return;
+    }
+    if (svg.getAttribute('aria-label')?.trim()) return;
+    if (svg.querySelector('title')?.textContent?.trim()) return;
+
+    const labelledBy = svg.getAttribute('aria-labelledby');
+    if (
+      labelledBy
+        ?.split(/\s+/)
+        .some((id) => id && svg.querySelector(`#${CSS.escape(id)}`))
+    ) {
+      return;
+    }
+
+    const kind = svg.getAttribute('aria-roledescription')?.trim();
+    const name = kind
+      ? `${kind.charAt(0).toUpperCase()}${kind.slice(1)} diagram`
+      : 'Diagram';
+    svg.setAttribute('aria-label', name);
+  }
+
   // Render the mermaid diagram from the diagramSyntax property.
   private async _renderDiagram() {
     if (!this._container) return;
@@ -178,6 +206,7 @@ export class MermaidDiagram extends LitElement {
       const id = `kyn-mermaid-svg-${crypto.randomUUID()}`;
       const { svg, bindFunctions } = await mermaid.render(id, text);
       this._container.innerHTML = svg;
+      this._nameSvg();
       bindFunctions?.(this._container);
     } catch (e) {
       console.error('[kyn-mermaid] render error:', e);
